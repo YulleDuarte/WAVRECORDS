@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <!-- Responsividade para funcionar bem em telas menores -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>WAV Records Experience</title>
+
+  <!-- Estilos principais -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <!-- Ícones do Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+  <!-- HEADER: topo fixo com logo e navegação -->
+  <header>
+    <div class="container">
+      <!-- Logo do site -->
+      <h1 class="logo">WAV Records</h1>
+
+      <!-- Menu de navegação -->
+      <nav class="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#identidade">Identidade</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <!-- Botão de menu (mobile) que chama a função toggleMenu() no JS -->
+      <button class="menu-toggle" onclick="toggleMenu()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO: seção inicial de destaque -->
+  <section id="hero">
+    <div class="container">
+      <h2>WAV Records</h2>
+      <p>Música que nasce da alma e transforma histórias.</p>
+      <!-- Botão que leva até a seção de contato -->
+      <a href="#contato" class="btn">Fala com "nois"</a>
+    </div>
+  </section>
+
+  <!-- SOBRE: apresentação dos artistas -->
+  <section id="sobre">
+    <div class="container">
+      <h2>Made in Goiás</h2>
+      <div class="artistas">
+        <!-- Card do artista Zezin -->
+        <div class="artista">
+          <img src="assets/img/zezinofc.jpg" alt="Zezin">
+          <h3>Zezin</h3>
+          <p>Produtor, cantor e compositor</p>
+          <!-- Links para redes sociais -->
+          <div class="social">
+            <a href="https://www.instagram.com/zezin.wav/"><i class="fab fa-instagram"></i></a>
+            <a href="https://open.spotify.com/intl-pt/artist/3BDro6FX88e81ijcFZ3kbr?si=H-ccxn7eTYy_BVRrCGCpFA"><i class="fab fa-spotify"></i></a>
+            <a href="https://on.soundcloud.com/f1YVkbn3gxBeCmGd0K"><i class="fab fa-soundcloud"></i></a>
+            <a href="https://www.youtube.com/@zezinwav"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+
+        <!-- Card do artista Yuzze -->
+        <div class="artista">
+          <img src="assets/img/yuzzeofc.jpg" alt="Yuzze">
+          <h3>Yuzze</h3>
+          <p>Cantora e compositora</p>
+          <div class="social">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="https://open.spotify.com/intl-pt/artist/4eRTBo4ncWHWgyFNiKTnKh?si=vdxR1m2yR1GK6xkN0nndfA"><i class="fab fa-spotify"></i></a>
+            <a href="https://on.soundcloud.com/XE3d3WJv9WAobtKEcA"><i class="fab fa-soundcloud"></i></a>
+            <a href="#"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IDENTIDADE MUSICAL: frase de impacto -->
+  <section id="identidade">
+    <div class="container">
+      <h2>Identidade Musical</h2>
+      <blockquote>
+        “O hip hop, o trap e o R&B são onde me encontro.  
+        Não é só som, é sentimento, é expressão.”
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- SERVIÇOS: lista dos serviços oferecidos -->
+  <section id="servicos">
+    <div class="container">
+      <h2>Serviços</h2>
+      <div class="cards">
+        <!-- Card 1 -->
+        <div class="card">
+          <i class="fas fa-headphones"></i>
+          <h3>Produção Musical</h3>
+          <p>Beats, mixagem e masterização profissionais.</p>
+        </div>
+        <!-- Card 2 -->
+        <div class="card">
+          <i class="fas fa-microphone"></i>
+          <h3>Captação de Voz</h3>
+          <p>Gravação de voz em estúdio com qualidade.</p>
+        </div>
+        <!-- Card 3 -->
+        <div class="card">
+          <i class="fas fa-music"></i>
+          <h3>Composição de Letras</h3>
+          <p>Criação de letras originais e personalizadas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTATO: formulário para envio de mensagens -->
+  <section id="contato">
+    <div class="container">
+      <h2>Contato</h2>
+      <form action="forms/contato.php" method="POST">
+        <!-- Campos obrigatórios -->
+        <input type="text" name="nome" placeholder="Seu nome" required>
+        <input type="email" name="email" placeholder="Seu e-mail" required>
+        <textarea name="mensagem" placeholder="Escreva sua mensagem" required></textarea>
+        <!-- Botão de envio -->
+        <button type="submit" class="btn">Enviar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER: rodapé do site -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 - Zezin & Yuzze. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Importa o JavaScript que controla menu e animações -->
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

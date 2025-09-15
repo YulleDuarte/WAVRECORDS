@@ -1,0 +1,268 @@
+/* ====== FONTES PERSONALIZADAS ====== */
+@font-face {
+  font-family: 'Maryellen';
+  src: url(/assets/fonts/Maryellen.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'TrasherHead';
+  src: url(/assets/fonts/ThrasherHeadDEMO.otf) format('opentype');
+}
+@font-face {
+  font-family: 'TrashHand';
+  src: url(/assets/fonts/TrashHand.TTF) format('truetype');
+}
+
+/* ====== RESET BÁSICO ====== */
+* { margin: 0; padding: 0; box-sizing: border-box; } /* remove margens/paddings padrões */
+body { 
+  font-family: 'Inter', sans-serif; /* fonte padrão */
+  background: #0f0f0f; /* fundo escuro */
+  color: #f5f5f5; /* texto claro */
+  line-height: 1.6; /* espaçamento entre linhas */
+}
+a { text-decoration: none; color: inherit; } /* links sem sublinhado */
+
+/* ====== CONTAINER CENTRALIZADO ====== */
+.container { 
+  width: 90%; 
+  max-width: 1200px; 
+  margin: auto; /* centraliza horizontalmente */
+}
+
+/* ====== HEADER FIXO ====== */
+header {
+  position: fixed; /* sempre fixo no topo */
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #080808;
+  padding: 15px 0;
+  z-index: 1000; /* fica acima de outros elementos */
+  box-shadow: 0 2px 8px rgba(0,0,0,0.6); /* sombra */
+}
+header .container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between; /* logo à esquerda, menu à direita */
+}
+
+/* Logo */
+.logo {
+  font-family: 'TrashHand', sans-serif;
+  font-size: 28px;
+  font-weight: normal;
+  color: #b91c1c; /* vermelho escuro */
+  text-transform: uppercase;
+  letter-spacing: 2px; /* espaçamento das letras */
+}
+
+/* ====== MENU DE NAVEGAÇÃO ====== */
+.nav-links {
+  display: flex;
+  gap: 25px; /* espaçamento entre links */
+}
+.nav-links a {
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.1rem;
+  position: relative;
+  opacity: 0; /* começa invisível */
+  transform: translateY(-10px); /* deslocado para cima */
+  transition: all 0.4s ease; /* animação suave */
+}
+
+/* Corrige o flash azul dos links no carregamento */
+.nav-links a,
+.nav-links a:visited,
+.nav-links a:focus,
+.nav-links a:active {
+  color: #fff;          /* mantém branco */
+  text-decoration: none; /* sem sublinhado */
+  outline: none;         /* remove contorno azul */
+}
+
+/* Delay na animação para cada link */
+.nav-links a:nth-child(1) { transition-delay: 0.2s; }
+.nav-links a:nth-child(2) { transition-delay: 0.3s; }
+.nav-links a:nth-child(3) { transition-delay: 0.4s; }
+.nav-links a:nth-child(4) { transition-delay: 0.5s; }
+
+/* Quando o header ganha a classe 'loaded' (via JS), os links aparecem */
+header.loaded .nav-links a {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Efeito de underline animado nos links */
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background: #b91c1c;
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-links a:hover { color: #ffffff; }
+
+/* Botão de menu (visível só no mobile) */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  cursor: pointer;
+}
+
+/* ====== HERO (SEÇÃO PRINCIPAL) ====== */
+#hero { 
+  background: url('../img/yuzze.jpg') center/cover no-repeat; 
+  text-align: center; 
+  padding: 120px 20px; 
+}
+#hero h2 { 
+  font-family: 'TrashHand'; 
+  font-size: 80px; 
+  color: #b91c1c; 
+}
+#hero p { margin: 25px 0; font-size: 18px; }
+#hero .btn { 
+  background: #b91c1c; 
+  color: #fff; 
+  padding: 12px 24px; 
+  border-radius: 5px; 
+  font-weight: bold; 
+}
+#hero .btn:hover { background: #b91c1c; }
+
+/* ====== SEÇÃO SOBRE ====== */
+#sobre { padding: 60px 20px; background: #080808; }
+#sobre h2 { text-align: center; margin-bottom: 40px; }
+.artistas { 
+  display: flex; 
+  gap: 20px; 
+  justify-content: center; 
+  flex-wrap: wrap; 
+}
+.artista { 
+  background: #111; 
+  padding: 20px; 
+  border-radius: 8px; 
+  text-align: center; 
+  width: 250px; 
+}
+.artista img { width: 100%; border-radius: 8px; margin-bottom: 15px; }
+.artista h3 { color: #fff; }
+.artista p { color: #ccc; margin-bottom: 10px; }
+.artista .social a { 
+  margin: 0 8px; 
+  font-size: 18px; 
+  color: #f74a4a; 
+  transition: 0.3s; 
+}
+.artista .social a:hover { color: #f5f5f5; }
+
+/* ====== IDENTIDADE ====== */
+#identidade { padding: 60px 20px; text-align: center; }
+#identidade blockquote { 
+  font-size: 20px; 
+  font-style: italic; 
+  color: #f5f5f5; 
+  position: relative; 
+}
+/* Aspas decorativas */
+#identidade blockquote::before { 
+  content: "“"; 
+  color: #f74a4a; 
+  font-size: 32px; 
+  position: absolute; 
+  left: -15px; 
+}
+#identidade blockquote::after { 
+  content: "”"; 
+  color: #f74a4a; 
+  font-size: 32px; 
+  position: absolute; 
+  right: -15px; 
+}
+
+/* ====== SERVIÇOS ====== */
+#servicos { padding: 60px 20px; background: #080808; }
+#servicos h2 { text-align: center; margin-bottom: 40px; }
+.cards { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+.card { 
+  background: #111; 
+  padding: 20px; 
+  border-radius: 8px; 
+  text-align: center; 
+  width: 250px; 
+  color: #f5f5f5; 
+}
+.card i { font-size: 32px; color: #f74a4a; margin-bottom: 10px; }
+.card h3 { margin-bottom: 10px; }
+
+/* ====== CONTATO ====== */
+#contato { padding: 60px 20px; }
+form { 
+  display: flex; 
+  flex-direction: column; 
+  gap: 15px; 
+  max-width: 500px; 
+  margin: auto; 
+}
+input, textarea { 
+  padding: 12px; 
+  border: none; 
+  border-radius: 5px; 
+  background: #1f1f1f; 
+  color: #fff;
+}
+button.btn { 
+  background: #f74a4a; 
+  color: #fff; 
+  padding: 12px; 
+  border: none; 
+  border-radius: 5px; 
+  font-weight: bold; 
+  cursor: pointer; 
+}
+button.btn:hover { background: #b91c1c; }
+
+/* ====== FOOTER ====== */
+footer { 
+  background: #080808; 
+  color: #888; 
+  text-align: center; 
+  padding: 15px; 
+  font-size: 14px; 
+}
+
+/* ====== RESPONSIVIDADE (TELAS ATÉ 768px) ====== */
+@media (max-width: 768px) {
+  .nav-links {
+    display: none; /* esconde menu padrão */
+    flex-direction: column;
+    gap: 15px;
+    position: absolute;
+    top: 60px;
+    right: 20px;
+    background: #111;
+    padding: 20px;
+    border-left: 2px solid #b91c1c;
+  }
+
+  /* Quando o JS adiciona .active, o menu aparece */
+  .nav-links.active {
+    display: flex;
+  }
+
+  /* Exibe o botão hamburguer */
+  .menu-toggle {
+    display: block;
+  }
+}
